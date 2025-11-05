@@ -1,0 +1,37 @@
+{% extends 'main/base.html' %}
+{% block content %}
+
+<form method="post" class="calculator">
+  {% csrf_token %}
+  <input type="text" name="expression" id="expression" value="{{ expression }}" readonly>
+
+  <div class="grid">
+    <button type="button" class="btn" onclick="appendChar('7')">7</button>
+    <button type="button" class="btn" onclick="appendChar('8')">8</button>
+    <button type="button" class="btn" onclick="appendChar('9')">9</button>
+    <button type="button" class="btn op" onclick="appendChar('/')">÷</button>
+
+    <button type="button" class="btn" onclick="appendChar('4')">4</button>
+    <button type="button" class="btn" onclick="appendChar('5')">5</button>
+    <button type="button" class="btn" onclick="appendChar('6')">6</button>
+    <button type="button" class="btn op" onclick="appendChar('*')">×</button>
+
+    <button type="button" class="btn" onclick="appendChar('1')">1</button>
+    <button type="button" class="btn" onclick="appendChar('2')">2</button>
+    <button type="button" class="btn" onclick="appendChar('3')">3</button>
+    <button type="button" class="btn op" onclick="appendChar('-')">−</button>
+
+    <button type="button" class="btn" onclick="appendChar('0')">0</button>
+    <button type="button" class="btn" onclick="appendChar('.')">.</button>
+    <button type="submit" class="btn eq">=</button>
+    <button type="button" class="btn op" onclick="appendChar('+')">+</button>
+
+    <button type="button" class="btn clear" onclick="clearExpression()">C</button>
+  </div>
+</form>
+
+{% if result %}
+  <p class="result">Result: {{ result }}</p>
+{% endif %}
+
+{% endblock %}
